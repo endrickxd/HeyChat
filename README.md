@@ -75,89 +75,12 @@ Heychat es una aplicación web de chat para conversar en una sala compartida. Ut
    Copy-Item .env.example .env
    ```
 
-4. Configura las variables de `.env` si necesitas cambiar el puerto o la interfaz de red:
-
-   ```env
-   PORT=3000
-   HOST=127.0.0.1
-   NODE_ENV=development
-   ```
-
-   Para que otros dispositivos de tu red puedan acceder, cambia `HOST` a `0.0.0.0`. No expongas el servidor directamente a Internet sin desplegarlo detrás de HTTPS y un proxy inverso correctamente configurado.
 
 5. Inicia la aplicación:
 
    ```bash
    npm start
    ```
-
-6. Abre [http://localhost:3000](http://localhost:3000).
-
-### Desarrollo
-
-Node.js 18.18+ permite reiniciar el servidor al detectar cambios con:
-
-```bash
-npm run dev
-```
-
-Pruebas automatizadas de validación y permisos de eventos:
-
-```bash
-npm test
-```
-
-Verificación sintáctica de los archivos JavaScript principales:
-
-```bash
-npm run check
-```
-
-Comprobación de estado del servidor:
-
-```bash
-curl http://localhost:3000/health
-```
-
-La respuesta esperada es:
-
-```json
-{"status":"ok"}
-```
-
-## Estructura del proyecto
-
-```text
-Heychat/
-├── docs/
-│   └── screenshots/          # Capturas para la documentación
-├── public/
-│   ├── assets/
-│   │   ├── css/
-│   │   │   └── style.css
-│   │   ├── image/
-│   │   │   └── Photo.jpg
-│   │   └── js/
-│   │       └── app.js
-│   └── index.html
-├── src/
-│   ├── config/
-│   │   ├── loadEnv.js        # Carga variables locales sin dependencias
-│   │   └── security.js       # Límites y valores permitidos
-│   ├── middleware/
-│   │   ├── rateLimiter.js    # Control de frecuencia por conexión
-│   │   └── securityHeaders.js
-│   ├── sockets/
-│   │   └── chatHandlers.js   # Eventos y reglas del chat
-│   └── server.js             # Arranque de Express y Socket.IO
-├── tests/
-│   └── chatHandlers.test.js  # Pruebas de eventos y validaciones
-├── .env.example
-├── .gitignore
-├── LICENSE
-├── package.json
-└── README.md
-```
 
 ## Medidas de seguridad implementadas
 
@@ -177,28 +100,7 @@ Heychat/
 
 Heychat es actualmente una sala pública basada en alias. No implementa cuentas, autenticación, persistencia en base de datos ni cifrado de extremo a extremo. Los mensajes y archivos se mantienen en memoria del proceso y desaparecen al reiniciar el servidor. Los controles de frecuencia también son locales al proceso y no sustituyen un limitador distribuido para despliegues con varias instancias.
 
-Para un despliegue público se recomienda añadir autenticación real, HTTPS obligatorio, proxy inverso con límites de conexión, almacenamiento de archivos fuera del proceso, moderación y registros operativos con protección de datos. No deben enviarse contraseñas ni información sensible a esta versión de la aplicación.
 
-## Capturas para GitHub
-
-Guarda las imágenes dentro de `docs/screenshots/` y enlázalas desde esta sección. Se recomienda incluir:
-
-- `heychat-home.png`: pantalla de bienvenida.
-- `heychat-chat.png`: sala con mensajes de ejemplo.
-- `heychat-mobile.png`: diseño en pantalla móvil.
-- `heychat-settings.png`: panel de preferencias.
-
-Usa datos ficticios en las capturas y evita mostrar información personal. Las capturas deben actualizarse cuando cambie la interfaz.
-
-## Scripts disponibles
-
-| Comando | Descripción |
-|---|---|
-| `npm install` | Instala dependencias |
-| `npm start` | Inicia el servidor |
-| `npm run dev` | Inicia el servidor con reinicio automático |
-| `npm run check` | Comprueba sintaxis JavaScript |
-| `npm test` | Ejecuta pruebas automatizadas |
 
 ## Licencia
 
