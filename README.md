@@ -1,6 +1,6 @@
 <div align="center">
   <h1>Heychat</h1>
-  <p><strong>Mensajería en tiempo real con Socket.IO, audio y una interfaz Glassmorphism.</strong></p>
+  <p><strong>Mensajería en tiempo real con Socket.IO, audio y envio de imagenes.</strong></p>
   <p>
     <img src="https://img.shields.io/badge/Node.js-18.18%2B-339933?logo=nodedotjs&logoColor=white" alt="Node.js 18.18+">
     <img src="https://img.shields.io/badge/Express-5.x-000000?logo=express&logoColor=white" alt="Express 5">
@@ -12,8 +12,6 @@
 Heychat es una aplicación web de chat para conversar en una sala compartida. Utiliza Socket.IO sobre WebSocket para distribuir mensajes y eventos en tiempo real. La interfaz incluye alias y avatares, mensajes, respuestas, reacciones, imágenes, notas de voz y preferencias visuales.
 
 ## Vista previa
-
-> La carpeta `docs/screenshots/` está reservada para las capturas reales de la aplicación. Añade allí la pantalla de bienvenida, una conversación de demostración, el panel de preferencias y la vista móvil antes de publicar el repositorio.
 
 ## Funcionalidades
 
